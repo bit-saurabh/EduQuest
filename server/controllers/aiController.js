@@ -1,5 +1,7 @@
 const Groq = require('groq-sdk');
-/**Groq is giving error fix it */
+// Set GROQ_MODEL in the environment to switch models without a code change.
+const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+
 const getGroqClient = () => {
   if (!process.env.GROQ_API_KEY) {
     throw new Error('GROQ_API_KEY is not set in environment variables.');
@@ -56,13 +58,15 @@ const generateRoadmap = async (req, res) => {
 
     const groq = getGroqClient();
 
-    // Groq free tier: 12,000 TPM limit. Keep output lean.
-    // For longer roadmaps, reduce quiz questions to 1 per day to fit within limits.
-    const quizCount = durationDays <= 14 ? 3 : durationDays <= 30 ? 2 : 1;
-    const maxTokens = Math.min(8000, durationDays * 220);
+    // Groq free tier: 8,000 tokens per minute for gpt-oss-120b (prompt + output).
+    // Fewer quiz questions for longer roadmaps so the output fits.
+    const quizCount = durationDays <= 10 ? 3 : durationDays <= 18 ? 2 : 1;
+    // The extra 1,000 leaves room for the model's reasoning tokens.
+    const maxTokens = Math.min(6500, 1000 + durationDays * 350);
 
     const completion = await groq.chat.completions.create({
-      model: 'llama-3.3-70b-versatile',
+      model: MODEL,
+      reasoning_effort: 'low',
       response_format: { type: 'json_object' },
       messages: [
         {
@@ -143,7 +147,8 @@ const generateStudyContent = async (req, res) => {
     const groq = getGroqClient();
 
     const completion = await groq.chat.completions.create({
-      model: 'llama-3.3-70b-versatile',
+      model: MODEL,
+      reasoning_effort: 'low',
       messages: [
         {
           role: 'system',
@@ -168,8 +173,9 @@ Schema:
 }`
         }
       ],
+      response_format: { type: 'json_object' },
       temperature: 0.7,
-      max_tokens: 2000,
+      max_tokens: 3000,
     });
 
     const responseText = completion.choices[0]?.message?.content || '';
