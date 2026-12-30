@@ -129,7 +129,7 @@ export default function Landing() {
         <p className="text-xs font-display font-semibold text-slate-500 uppercase tracking-widest mb-2 text-center">Features</p>
         <h2 className="text-3xl font-bold font-display text-white mb-10 text-center">Everything you need to execute.</h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <Feature icon="🧠" title="AI Roadmap Generation" desc="Gemini AI creates a structured daily learning plan from just your goal title and timeline." />
+          <Feature icon="🧠" title="AI Roadmap Generation" desc="Groq AI creates a structured daily learning plan from just your goal title and timeline." />
           <Feature icon="📅" title="Daily Task System" desc="Each day has a clear task, topic list, and time estimate. Know exactly what to do." />
           <Feature icon="🎯" title="Built-in Quizzes" desc="Every day has AI-generated quiz questions to test understanding and earn bonus XP." />
           <Feature icon="⚡" title="XP & Leagues" desc="Earn XP by completing days and passing quizzes. Progress from Bronze to Diamond." />
@@ -151,7 +151,7 @@ export default function Landing() {
 
       {/* Footer */}
       <footer className="border-t border-[#1e1e2e] py-8 text-center">
-        <p className="text-xs text-slate-600 font-display">© 2024 EduQuest 2.0 — Built with React, Node.js & Gemini AI</p>
+        <p className="text-xs text-slate-600 font-display">© 2024 EduQuest 2.0 — Built with React, Node.js & Groq AI</p>
       </footer>
     </div>
   );

@@ -28,7 +28,7 @@ const goalSchema = new mongoose.Schema({
     type: Number,
     default: 60,
     min: 15,
-    max: 480
+    max: 600
   },
   progressPercentage: {
     type: Number,

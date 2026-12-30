@@ -213,8 +213,8 @@ export default function CreateGoal() {
                 value={form.dailyTimeMinutes}
                 onChange={handleChange}
                 min={15}
-                max={480}
-                step={15}
+                max={600}
+                step={5}
                 className="input-field"
               />
             </div>

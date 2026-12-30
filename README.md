@@ -1,6 +1,6 @@
 # EduQuest 2.0 — AI-Powered Goal Execution Platform
 
-A full-stack web application that converts learning goals into structured daily roadmaps using Google Gemini AI, with XP-based gamification and a global leaderboard.
+A full-stack web application that converts learning goals into structured daily roadmaps using Groq AI, with XP-based gamification and a global leaderboard.
 
 ---
 
@@ -12,7 +12,7 @@ A full-stack web application that converts learning goals into structured daily 
 | Backend    | Node.js + Express.js                |
 | Database   | MongoDB Atlas (Mongoose)            |
 | Auth       | JWT + bcryptjs                      |
-| AI         | Google Gemini 1.5 Flash             |
+| AI         | Groq (`openai/gpt-oss-120b`)        |
 | Deployment | Vercel (frontend) + Render (backend)|
 
 ---
@@ -70,13 +70,14 @@ Edit `server/.env`:
 PORT=5000
 MONGODB_URI=mongodb+srv://<user>:<pass>@cluster0.xxxxx.mongodb.net/eduquest
 JWT_SECRET=your_random_secret_here
-GEMINI_API_KEY=your_gemini_api_key_here
+GROQ_API_KEY=your_groq_api_key_here
+GROQ_MODEL=openai/gpt-oss-120b
 NODE_ENV=development
 ```
 
 **Getting your keys:**
 - **MongoDB URI**: [mongodb.com/atlas](https://www.mongodb.com/atlas) → Free tier → Connect → Drivers
-- **Gemini API Key**: [aistudio.google.com](https://aistudio.google.com) → Get API Key
+- **Groq API Key**: [console.groq.com/keys](https://console.groq.com/keys) → Create API Key
 - **JWT Secret**: Any long random string (e.g. run `openssl rand -hex 32`)
 
 ### 3. Run the project
@@ -146,7 +147,7 @@ Open `http://localhost:5173` in your browser.
 
 ## Core Features
 
-- **AI Roadmap Generation** — Gemini 1.5 Flash generates a day-by-day plan with topics, tasks, and quizzes
+- **AI Roadmap Generation** — Groq (`openai/gpt-oss-120b`) generates a day-by-day plan with topics, tasks, and quizzes
 - **Daily Progress Tracking** — Mark days complete, track streaks, visualize progress
 - **Quiz System** — Per-day MCQ quizzes with scoring and XP rewards (no repeat XP)
 - **Study Mode** — On-demand AI explanations for any topic in your roadmap

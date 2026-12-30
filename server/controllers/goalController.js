@@ -57,24 +57,33 @@ const createGoal = async (req, res) => {
     });
 
     // Create day documents from roadmap
-    const dayDocs = roadmap.map((day) => ({
-      goalId: goal._id,
-      dayNumber: day.day,
-      title: day.title,
-      topics: day.topics || [],
-      task: day.task || '',
-      estimatedTimeMinutes: day.estimated_time_minutes || 60,
-      quiz: (day.quiz || []).map(q => ({
-        question: q.question,
-        options: q.options,
-        answer: q.answer
-      })),
-      completed: false,
-      xpAwarded: false,
-      quizXpAwarded: false
-    }));
+    try {
+      const dayDocs = roadmap.map((day) => ({
+        goalId: goal._id,
+        dayNumber: day.day,
+        title: day.title,
+        topics: day.topics || [],
+        task: day.task || '',
+        estimatedTimeMinutes: day.estimated_time_minutes || 60,
+        quiz: (day.quiz || []).map(q => ({
+          question: q.question,
+          options: q.options,
+          answer: q.answer
+        })),
+        completed: false,
+        xpAwarded: false,
+        quizXpAwarded: false
+      }));
 
-    await Day.insertMany(dayDocs);
+      await Day.insertMany(dayDocs);
+    } catch (dayError) {
+      try {
+        await Goal.findByIdAndDelete(goal._id);
+      } catch (cleanupError) {
+        console.error('Failed to delete goal after day save error:', cleanupError);
+      }
+      throw dayError;
+    }
 
     res.status(201).json({
       message: 'Goal created successfully.',
@@ -200,6 +209,10 @@ const submitQuiz = async (req, res) => {
     const goal = await Goal.findOne({ _id: day.goalId, userId: req.user._id });
     if (!goal) {
       return res.status(403).json({ message: 'Not authorized.' });
+    }
+
+    if (!Array.isArray(day.quiz) || day.quiz.length === 0) {
+      return res.status(400).json({ message: 'This day has no quiz to submit.' });
     }
 
     if (!Array.isArray(answers) || answers.length === 0) {

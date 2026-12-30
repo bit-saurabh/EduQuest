@@ -6,6 +6,11 @@ const quizSchema = new mongoose.Schema({
   answer: { type: String, required: true }
 }, { _id: false });
 
+const lessonSchema = new mongoose.Schema({
+  topic: { type: String, required: true, trim: true },
+  content: { type: mongoose.Schema.Types.Mixed, required: true }
+}, { _id: false });
+
 const daySchema = new mongoose.Schema({
   goalId: {
     type: mongoose.Schema.Types.ObjectId,
@@ -36,6 +41,7 @@ const daySchema = new mongoose.Schema({
     default: 60
   },
   quiz: [quizSchema],
+  lessons: [lessonSchema],
   completed: {
     type: Boolean,
     default: false
